@@ -135,7 +135,9 @@ datasets:
     # a static edition filter here would silently go stale at the next one.
     dataflow_id: "93_1095_DF_DCCN_ISTITUZ_TNA1_1"
     search_hint: "reddito disponibile"
-    key: "A........."
+    # Pinned server-side too: the unfiltered flow is ~150 MB, and ISTAT can take
+    # longer than the client's read timeout to start sending it.
+    key: "A..B6G_B_W0.S14......"
     start_period: "1995"
     columns:
       territory: [REF_AREA, ITTER107]
