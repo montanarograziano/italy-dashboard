@@ -2,45 +2,45 @@
   "artifacts": {
     "data/crime_offenders.parquet": "2acaf5d2fa4a9c511be5ff46aef0e7998bd340eb9760d872acff437e51648d52",
     "data/crime_reported.parquet": "a3519e2fc1d611ccd7086df45751d69aa33aaa0098339e60b24c6272a51ee8ec",
-    "data/economy_inflation.parquet": "3fc70cd4e3e5febdf87afc7698ae1bd0ed05b49213717ed601ee19c252160c2f",
+    "data/economy_inflation.parquet": "638b7479b0389771c2bc55babc69a12654da72c808e6baf6f9d87064599e5b49",
     "data/education_university_scholarships.parquet": "6ccb8d8cc3c66f3b29f0c94e882bbd92aa80ae4a4ac36e13cb7229ad46d945be",
     "data/income_regional.parquet": "7821c5d152df89ccd6b0a3578f835f33029c66dd3fa11ae59a4cbbf77c18a56c",
     "data/labor_naspi_beneficiaries.parquet": "6c08ce657d2198cfda63cc77de837efda1aed979cb21a3bdb0e252f5aeeab630",
     "data/labor_unemployment.parquet": "bcbf81232c61af882aa6227a9a59516a1d66041f987e97f5b22aaf79815941c1",
-    "data/marts/mart_climate_annual.parquet": "dad8542037cd7980794cdcdf712db618158f3f9f6c89cf821c2e3a9181a7ddb0",
-    "data/marts/mart_climate_daily.parquet": "83daec20e7da0bb0024e1d18038ecaa29b914c7fa3b735edd986f8a212dbf22a",
-    "data/marts/mart_climate_monthly.parquet": "a31414aa3624534bd67c870b4f4224c73064a938f5182cebe390d21b29bed4af",
-    "data/marts/mart_climate_region.parquet": "57ed30b4346b7d8a1bf11a0e57c397b50d187b7773e28ceef4ff4de09bddd27f",
-    "data/marts/mart_crime.parquet": "0a17692ca7f1201f4bf9996c42c07d6d423739b96ddee1e30dbc2cb2827c11dc",
-    "data/marts/mart_crime_climate.parquet": "881c34f5da8527aae25d905febb10b7d6a65e83eb5a9e0865ab84151488d8c38",
-    "data/marts/mart_crime_income.parquet": "66711b2416de4c019b02e23f11ed375d5b7633c04b8dc21460ba3c22cce527dc",
+    "data/marts/mart_climate_annual.parquet": "1d81a529472e14290b911f099f043635a08e1772c588f0a49e4d150a32b287e8",
+    "data/marts/mart_climate_daily.parquet": "e29bf44c68aaeed87ca00a5bf344e0ba765338409bf2449e92b56fb697833836",
+    "data/marts/mart_climate_monthly.parquet": "43caf81c1a25924bee3cdbff1a15e7745a9f5ebefcecf5bedc77e53d9f93ae57",
+    "data/marts/mart_climate_region.parquet": "98489e8fa4ee1ec304a84a329b14554f9edb28c52dc535d01e5591689b6f4d81",
+    "data/marts/mart_crime.parquet": "0b01b01ed01f4467b4bc2acd36b83bcd778643c03d1d995d14453d9c18cc15e8",
+    "data/marts/mart_crime_climate.parquet": "a60ce21c71a76def34f3e7c53143beba13c9913ff95873dbd53643839916c745",
+    "data/marts/mart_crime_income.parquet": "1d135de243989c167a0248c45fa53ff13a0ff5e9457f574de53f5fdedf820ea8",
     "data/marts/mart_dsu.parquet": "54fb3e4c837cccfa24b74706c45f034e62b9c2a9bf77569dfee13d921336db9d",
     "data/marts/mart_naspi.parquet": "4fa2cacbef76480751cf7ff7654b62feaa86ad4bc83c820a7342f7241fe5a452",
-    "data/marts/mart_offender_rates.parquet": "8d08555da9d9e147afec0a0e4deffcf18743597e53a588f8064775bb0309522e",
-    "data/marts/mart_offenders.parquet": "36bb768f88c43003917149356658d582eff51029832ad8bd1522cb1b4265c0a6",
-    "data/marts/mart_population.parquet": "34c802b192beb60ccaac4cc63079dc06aa2bd3768e76127f285d12c58e1362e6",
-    "data/population_foreign.parquet": "d06b629e54296d56df7eb8bc2e23f5f974b2f700376fd0c1a0f10c5d1b463d4a",
-    "data/population_resident.parquet": "2879eb2fb840cff4590323ea711e7ccb6293385bb8a33eb8819d903f69d048fc",
-    "data/weather_daily.parquet": "fd8de6bfab7ba1c10f70962bed2683a572e4205ac16ce2c185c08c394fbede86"
+    "data/marts/mart_offender_rates.parquet": "dff67c1f89ebdbbeccacb16aad0b16355a768d5c754fb60703a558ce1afee816",
+    "data/marts/mart_offenders.parquet": "1bc8df242412928c9dad81a4114676af03d092b3b572e4510206753067e7c139",
+    "data/marts/mart_population.parquet": "2bf0dcdb882a06b875143fdf25ce7f2a8b61861219fdc5d45904d18fffb24c65",
+    "data/population_foreign.parquet": "8ed341423965315e0fd16e948e6781e6fdc9680e6603ab9c3cb69f76504609af",
+    "data/population_resident.parquet": "1c3a5df4b7d6f5d39e5a7e55dba265d0614ea4bd0c4e335db95a22c26cf948f1",
+    "data/weather_daily.parquet": "2184148c7467ded5411aef8b33a50c2dced687256d954fc03b7e53b13e55860c"
   },
   "datasets": {
     "crime_offenders": {
       "marts": [
         {
           "path": "data/marts/mart_offenders.parquet",
-          "sha256": "36bb768f88c43003917149356658d582eff51029832ad8bd1522cb1b4265c0a6"
+          "sha256": "1bc8df242412928c9dad81a4114676af03d092b3b572e4510206753067e7c139"
         },
         {
           "path": "data/marts/mart_offender_rates.parquet",
-          "sha256": "8d08555da9d9e147afec0a0e4deffcf18743597e53a588f8064775bb0309522e"
+          "sha256": "dff67c1f89ebdbbeccacb16aad0b16355a768d5c754fb60703a558ce1afee816"
         },
         {
           "path": "data/marts/mart_crime_income.parquet",
-          "sha256": "66711b2416de4c019b02e23f11ed375d5b7633c04b8dc21460ba3c22cce527dc"
+          "sha256": "1d135de243989c167a0248c45fa53ff13a0ff5e9457f574de53f5fdedf820ea8"
         },
         {
           "path": "data/marts/mart_crime_climate.parquet",
-          "sha256": "881c34f5da8527aae25d905febb10b7d6a65e83eb5a9e0865ab84151488d8c38"
+          "sha256": "a60ce21c71a76def34f3e7c53143beba13c9913ff95873dbd53643839916c745"
         }
       ],
       "normalized": {
@@ -54,14 +54,14 @@
       "source": {
         "flow_url": "https://esploradati.istat.it/SDMXWS/rest/data/73_230_DF_DCCV_AUTVITTPS_7/A.......?startPeriod=1970",
         "provider": "ISTAT",
-        "retrieved_at": "2026-09-15T10:12:48+00:00"
+        "retrieved_at": "2026-12-26T20:02:01+00:00"
       }
     },
     "crime_reported": {
       "marts": [
         {
           "path": "data/marts/mart_crime.parquet",
-          "sha256": "0a17692ca7f1201f4bf9996c42c07d6d423739b96ddee1e30dbc2cb2827c11dc"
+          "sha256": "0b01b01ed01f4467b4bc2acd36b83bcd778643c03d1d995d14453d9c18cc15e8"
         }
       ],
       "normalized": {
@@ -75,23 +75,23 @@
       "source": {
         "flow_url": "https://esploradati.istat.it/SDMXWS/rest/data/73_58/A..FELONYFJ..ALL.ALL.TOTAL.ALL.ALL.99.ALL..TOTAL.?startPeriod=1970",
         "provider": "ISTAT",
-        "retrieved_at": "2026-09-15T10:10:37+00:00"
+        "retrieved_at": "2026-12-26T19:58:33+00:00"
       }
     },
     "economy_inflation": {
       "marts": [],
       "normalized": {
         "path": "data/economy_inflation.parquet",
-        "sha256": "3fc70cd4e3e5febdf87afc7698ae1bd0ed05b49213717ed601ee19c252160c2f"
+        "sha256": "638b7479b0389771c2bc55babc69a12654da72c808e6baf6f9d87064599e5b49"
       },
       "raw": {
         "path": "data/raw/economy_inflation.csv",
-        "sha256": "da383e5a5c4446855c88002765a7dceea54f0f35682c6c4ca1f7efa8abf89515"
+        "sha256": "2de7c69bd1ac2440538d900b0ac276c5c0fc417e7aaa288b4b36457c743dc317"
       },
       "source": {
         "flow_url": "https://esploradati.istat.it/SDMXWS/rest/data/167_745_DF_DCSP_NIC1B2025_6/M.IT..7.00?startPeriod=1990",
         "provider": "ISTAT",
-        "retrieved_at": "2026-09-15T10:09:25+00:00"
+        "retrieved_at": "2026-12-26T19:56:57+00:00"
       }
     },
     "education_university_scholarships": {
@@ -112,14 +112,14 @@
       "source": {
         "flow_url": "https://dati-ustat.mur.gov.it/dataset/b89d46ba-1b59-4a45-9165-5b09df42a884/resource/2e57c680-e871-474f-8bb9-2eec44dcfee2/download/2025_dsu_interventi_rett25062026.csv",
         "provider": "ustat",
-        "retrieved_at": "2026-09-15T10:17:24+00:00"
+        "retrieved_at": "2026-12-26T20:21:13+00:00"
       }
     },
     "income_regional": {
       "marts": [
         {
           "path": "data/marts/mart_crime_income.parquet",
-          "sha256": "66711b2416de4c019b02e23f11ed375d5b7633c04b8dc21460ba3c22cce527dc"
+          "sha256": "1d135de243989c167a0248c45fa53ff13a0ff5e9457f574de53f5fdedf820ea8"
         }
       ],
       "normalized": {
@@ -128,12 +128,12 @@
       },
       "raw": {
         "path": "data/raw/income_regional.csv",
-        "sha256": "61435e8362802de05cab7e0cb9f9004ec8004aa0a897e436b6e21120ba1b9ae1"
+        "sha256": "54ad4612c6bfccc9d0a21bfea6801165a3b9bcc4a90c3b81a6a0fd50fe48b763"
       },
       "source": {
-        "flow_url": "https://esploradati.istat.it/SDMXWS/rest/data/93_1095_DF_DCCN_ISTITUZ_TNA1_1/A.........?startPeriod=1995",
+        "flow_url": "https://esploradati.istat.it/SDMXWS/rest/data/93_1095_DF_DCCN_ISTITUZ_TNA1_1/A..B6G_B_W0.S14......?startPeriod=1995",
         "provider": "ISTAT",
-        "retrieved_at": "2026-09-15T10:15:55+00:00"
+        "retrieved_at": "2026-12-26T21:03:26+00:00"
       }
     },
     "labor_naspi_beneficiaries": {
@@ -154,7 +154,7 @@
       "source": {
         "flow_url": "https://opendata.inps.it/databrowser/api/core/nodes/1/datasets/INPS,DFB_ST_NASPI_BENEFICIARI_02,1.0/download/csv",
         "provider": "inps",
-        "retrieved_at": "2026-09-15T10:17:24+00:00"
+        "retrieved_at": "2026-12-26T20:21:12+00:00"
       }
     },
     "labor_unemployment": {
@@ -165,113 +165,113 @@
       },
       "raw": {
         "path": "data/raw/labor_unemployment.csv",
-        "sha256": "45bd6494b6cd4f1c7e9fd09180a27e561b8be332735eb48bca256bdd79e8bd67"
+        "sha256": "eb7d1a7d6a3b8c78abc71bad8917c588707fdf2a34d6aa8a9941f94299a61310"
       },
       "source": {
         "flow_url": "https://esploradati.istat.it/SDMXWS/rest/data/151_914/ALL?startPeriod=1970",
         "provider": "ISTAT",
-        "retrieved_at": "2026-09-15T10:09:24+00:00"
+        "retrieved_at": "2026-12-26T19:56:56+00:00"
       }
     },
     "population_foreign": {
       "marts": [
         {
           "path": "data/marts/mart_offender_rates.parquet",
-          "sha256": "8d08555da9d9e147afec0a0e4deffcf18743597e53a588f8064775bb0309522e"
+          "sha256": "dff67c1f89ebdbbeccacb16aad0b16355a768d5c754fb60703a558ce1afee816"
         },
         {
           "path": "data/marts/mart_crime_income.parquet",
-          "sha256": "66711b2416de4c019b02e23f11ed375d5b7633c04b8dc21460ba3c22cce527dc"
+          "sha256": "1d135de243989c167a0248c45fa53ff13a0ff5e9457f574de53f5fdedf820ea8"
         },
         {
           "path": "data/marts/mart_population.parquet",
-          "sha256": "34c802b192beb60ccaac4cc63079dc06aa2bd3768e76127f285d12c58e1362e6"
+          "sha256": "2bf0dcdb882a06b875143fdf25ce7f2a8b61861219fdc5d45904d18fffb24c65"
         }
       ],
       "normalized": {
         "path": "data/population_foreign.parquet",
-        "sha256": "d06b629e54296d56df7eb8bc2e23f5f974b2f700376fd0c1a0f10c5d1b463d4a"
+        "sha256": "8ed341423965315e0fd16e948e6781e6fdc9680e6603ab9c3cb69f76504609af"
       },
       "raw": {
         "path": "data/raw/population_foreign.csv",
-        "sha256": "6b8ae075cb9e02d7a07a28fd0f1c737ae3ff39d908b668be4a62d4b8d89b4c96"
+        "sha256": "61d09efd9f7a2335198216dd0515ba397e8296615ccea2f1837f01168b7a8e0f"
       },
       "source": {
         "flow_url": "https://esploradati.istat.it/SDMXWS/rest/data/29_7/A.IT+ITC1+ITC2+ITC3+ITC4+ITD1+ITD2+ITD3+ITD4+ITD5+ITE1+ITE2+ITE3+ITE4+ITF1+ITF2+ITF3+ITF4+ITF5+ITF6+ITG1+ITG2...?startPeriod=1970",
         "provider": "ISTAT",
-        "retrieved_at": "2026-09-23T18:43:56+00:00"
+        "retrieved_at": "2026-12-26T20:41:08+00:00"
       }
     },
     "population_resident": {
       "marts": [
         {
           "path": "data/marts/mart_offender_rates.parquet",
-          "sha256": "8d08555da9d9e147afec0a0e4deffcf18743597e53a588f8064775bb0309522e"
+          "sha256": "dff67c1f89ebdbbeccacb16aad0b16355a768d5c754fb60703a558ce1afee816"
         },
         {
           "path": "data/marts/mart_crime_income.parquet",
-          "sha256": "66711b2416de4c019b02e23f11ed375d5b7633c04b8dc21460ba3c22cce527dc"
+          "sha256": "1d135de243989c167a0248c45fa53ff13a0ff5e9457f574de53f5fdedf820ea8"
         },
         {
           "path": "data/marts/mart_population.parquet",
-          "sha256": "34c802b192beb60ccaac4cc63079dc06aa2bd3768e76127f285d12c58e1362e6"
+          "sha256": "2bf0dcdb882a06b875143fdf25ce7f2a8b61861219fdc5d45904d18fffb24c65"
         }
       ],
       "normalized": {
         "path": "data/population_resident.parquet",
-        "sha256": "2879eb2fb840cff4590323ea711e7ccb6293385bb8a33eb8819d903f69d048fc"
+        "sha256": "1c3a5df4b7d6f5d39e5a7e55dba265d0614ea4bd0c4e335db95a22c26cf948f1"
       },
       "raw": {
         "path": "data/raw/population_resident.csv",
-        "sha256": "63b4eed40e0d370ae7c097828389a94f3d45446c7be9a60c5d9c9f8b8fc29cac"
+        "sha256": "1160334c917ac8167b44b698ce8d48a54c1ce757db4f7663ee1a23c8c94270c9"
       },
       "source": {
         "flow_url": "https://esploradati.istat.it/SDMXWS/rest/data/22_289/ALL?startPeriod=1970",
         "provider": "ISTAT",
-        "retrieved_at": "2026-09-15T10:16:54+00:00"
+        "retrieved_at": "2026-12-26T20:20:28+00:00"
       }
     },
     "weather": {
       "marts": [
         {
           "path": "data/marts/mart_climate_daily.parquet",
-          "sha256": "83daec20e7da0bb0024e1d18038ecaa29b914c7fa3b735edd986f8a212dbf22a"
+          "sha256": "e29bf44c68aaeed87ca00a5bf344e0ba765338409bf2449e92b56fb697833836"
         },
         {
           "path": "data/marts/mart_climate_monthly.parquet",
-          "sha256": "a31414aa3624534bd67c870b4f4224c73064a938f5182cebe390d21b29bed4af"
+          "sha256": "43caf81c1a25924bee3cdbff1a15e7745a9f5ebefcecf5bedc77e53d9f93ae57"
         },
         {
           "path": "data/marts/mart_climate_annual.parquet",
-          "sha256": "dad8542037cd7980794cdcdf712db618158f3f9f6c89cf821c2e3a9181a7ddb0"
+          "sha256": "1d81a529472e14290b911f099f043635a08e1772c588f0a49e4d150a32b287e8"
         },
         {
           "path": "data/marts/mart_climate_region.parquet",
-          "sha256": "57ed30b4346b7d8a1bf11a0e57c397b50d187b7773e28ceef4ff4de09bddd27f"
+          "sha256": "98489e8fa4ee1ec304a84a329b14554f9edb28c52dc535d01e5591689b6f4d81"
         },
         {
           "path": "data/marts/mart_crime_climate.parquet",
-          "sha256": "881c34f5da8527aae25d905febb10b7d6a65e83eb5a9e0865ab84151488d8c38"
+          "sha256": "a60ce21c71a76def34f3e7c53143beba13c9913ff95873dbd53643839916c745"
         }
       ],
       "normalized": {
         "path": "data/weather_daily.parquet",
-        "sha256": "fd8de6bfab7ba1c10f70962bed2683a572e4205ac16ce2c185c08c394fbede86"
+        "sha256": "2184148c7467ded5411aef8b33a50c2dced687256d954fc03b7e53b13e55860c"
       },
       "raw": {
         "path": "data/raw/cds_timeseries",
-        "sha256": "fd8de6bfab7ba1c10f70962bed2683a572e4205ac16ce2c185c08c394fbede86"
+        "sha256": "2184148c7467ded5411aef8b33a50c2dced687256d954fc03b7e53b13e55860c"
       },
       "source": {
         "flow_url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries",
         "provider": "Copernicus C3S ERA5-Land",
-        "retrieved_at": "2026-09-14T13:54:12+00:00"
+        "retrieved_at": "2026-12-26T20:44:05+00:00"
       }
     }
   },
-  "expires_at": "2026-10-28T23:39:18+00:00",
+  "expires_at": "2027-01-31T12:45:30+00:00",
   "schema_version": 1,
-  "sealed_at": "2026-09-23T23:39:18+00:00",
+  "sealed_at": "2026-12-27T12:45:30+00:00",
   "snapshot_mode": "live",
   "status": "sealed"
 }

@@ -111,7 +111,7 @@ Fetch with `just refresh-weather`, or `just refresh-weather ITC45` for one city.
 The Copernicus ARCO time-series path (`just refresh-weather-cds-timeseries`)
 has been run successfully against the real API. Do not assume every checkout
 has identical coverage: the current snapshot carries all 106 capitals,
-1950-01-02 through 2026-09-06, and both UIs report actual coverage dynamically.
+1950-01-02 through 2026-12-19, and both UIs report actual coverage dynamically.
 The snapshot is real ERA5-Land
 reanalysis data, elevation-corrected to each city's height in dbt (see
 [Elevation correction](#elevation-correction-both-fetchers)), not station observations; interpret it as a consistent
@@ -259,7 +259,7 @@ The same snapshot carries `precip_sum`, the day's total precipitation in mm:
 Open-Meteo's `precipitation_sum`, or on the ARCO path ERA5-Land's hourly
 `total_precipitation` de-accumulated, converted from metres to millimetres and
 summed per **UTC** day. The current snapshot has it for every city-day
-(2,968,728 rows, 1950-01-02 to 2026-09-06). As plausibility checks, the
+(2,979,766 rows, 1950-01-02 to 2026-12-19). As plausibility checks, the
 1991-2020 mean annual totals run from Cagliari 427 mm and Bari 596 mm through
 Roma 913 mm to Milano 1,230 mm and Udine 1,525 mm.
 
