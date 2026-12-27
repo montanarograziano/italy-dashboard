@@ -94,11 +94,11 @@ class AppState(rx.State):
     data_ready: bool = False
     regions: list[str] = []
 
-    @rx.event
+    @rx.event()
     def set_language(self, value: str):
         self.lang = value
 
-    @rx.event
+    @rx.event()
     def load_shared(self):
         self.data_ready = q.db_ready()
         self.regions = q.region_names() if self.data_ready else []
@@ -113,7 +113,7 @@ class HomeState(AppState):
     # visited page never inherits "loaded" from a page visited earlier.
     has_loaded: bool = False
 
-    @rx.event
+    @rx.event()
     def load(self):
         self.load_shared()
         k = q.kpis()
@@ -166,7 +166,7 @@ class CrimeState(AppState):
     def split_by_label(self) -> str:
         return SPLIT_LABELS[self.lang].get(self.split_by, self.split_by)
 
-    @rx.event
+    @rx.event()
     def load(self):
         self.load_shared()
         self.mart_ready = q.crime_mart_ready()
@@ -184,39 +184,39 @@ class CrimeState(AppState):
             self._refresh()
         self.has_loaded = True
 
-    @rx.event
+    @rx.event()
     def set_region_filter(self, value: str):
         self.region = value
         self.province = q.ALL  # provinces cascade from the region
         self.province_options = q.mart_province_options(q.CRIME_MART, value)
         self._refresh()
 
-    @rx.event
+    @rx.event()
     def set_province_filter(self, value: str):
         self.province = value
         self._refresh()
 
-    @rx.event
+    @rx.event()
     def set_breakdown_year(self, value: str):
         self.breakdown_year = value
         self._refresh()
 
-    @rx.event
+    @rx.event()
     def set_offence_filter(self, value: str):
         self.offence = value
         self._refresh()
 
-    @rx.event
+    @rx.event()
     def set_sex_filter(self, value: str):
         self.sex = value
         self._refresh()
 
-    @rx.event
+    @rx.event()
     def set_age_filter(self, value: str):
         self.age = value
         self._refresh()
 
-    @rx.event
+    @rx.event()
     def set_split_by(self, value: str):
         self.split_by = SPLIT_LABEL_TO_KEY.get(value, "None")
         self._refresh()
@@ -320,7 +320,7 @@ class OffendersState(AppState):
     def split_by_label(self) -> str:
         return SPLIT_LABELS[self.lang].get(self.split_by, self.split_by)
 
-    @rx.event
+    @rx.event()
     def reset_filters(self):
         self.region = q.ALL
         self.province = q.ALL
@@ -336,7 +336,7 @@ class OffendersState(AppState):
             self.indicator = q.ALL
         self._refresh()
 
-    @rx.event
+    @rx.event()
     def load(self):
         self.load_shared()
         self.mart_ready = q.mart_ready(q.OFFENDERS_MART)
@@ -361,49 +361,49 @@ class OffendersState(AppState):
             self._refresh()
         self.has_loaded = True
 
-    @rx.event
+    @rx.event()
     def set_region_filter(self, value: str):
         self.region = value
         self.province = q.ALL  # provinces cascade from the region
         self.province_options = q.mart_province_options(q.OFFENDERS_MART, value)
         self._refresh()
 
-    @rx.event
+    @rx.event()
     def set_province_filter(self, value: str):
         self.province = value
         self._refresh()
 
-    @rx.event
+    @rx.event()
     def set_breakdown_year(self, value: str):
         self.breakdown_year = value
         self._refresh()
 
-    @rx.event
+    @rx.event()
     def set_indicator_filter(self, value: str):
         self.indicator = value
         self._refresh()
 
-    @rx.event
+    @rx.event()
     def set_crime_filter(self, value: str):
         self.crime = value
         self._refresh()
 
-    @rx.event
+    @rx.event()
     def set_sex_filter(self, value: str):
         self.sex = value
         self._refresh()
 
-    @rx.event
+    @rx.event()
     def set_age_filter(self, value: str):
         self.age = value
         self._refresh()
 
-    @rx.event
+    @rx.event()
     def set_citizenship_filter(self, value: str):
         self.citizenship = value
         self._refresh()
 
-    @rx.event
+    @rx.event()
     def set_split_by(self, value: str):
         self.split_by = SPLIT_LABEL_TO_KEY.get(value, "None")
         self._refresh()
@@ -454,7 +454,7 @@ class OffendersState(AppState):
         self.kpi_ratio = kpis["rate_ratio"]
         self._refresh_income()
 
-    @rx.event
+    @rx.event()
     def set_income_year(self, value: str):
         self.income_year = value
         self._refresh_income()
@@ -481,13 +481,13 @@ class PopulationState(AppState):
     foreign_share: list[Row] = []
     has_loaded: bool = False  # see AppState's docstring: page-scoped, not inherited
 
-    @rx.event
+    @rx.event()
     def load(self):
         self.load_shared()
         self._refresh()
         self.has_loaded = True
 
-    @rx.event
+    @rx.event()
     def set_region_filter(self, value: str):
         self.region = value
         self._refresh()
@@ -504,13 +504,13 @@ class LaborState(AppState):
     naspi_ready: bool = False  # mart_naspi.parquet may not exist yet (see q.naspi_series)
     has_loaded: bool = False  # see AppState's docstring: page-scoped, not inherited
 
-    @rx.event
+    @rx.event()
     def load(self):
         self.load_shared()
         self._refresh()
         self.has_loaded = True
 
-    @rx.event
+    @rx.event()
     def set_region_filter(self, value: str):
         self.region = value
         self._refresh()
@@ -526,7 +526,7 @@ class EducationState(AppState):
     dsu_ready: bool = False
     has_loaded: bool = False  # see AppState's docstring: page-scoped, not inherited
 
-    @rx.event
+    @rx.event()
     def load(self):
         self.load_shared()
         self.dsu_ranking = q.dsu_ranking()
@@ -538,7 +538,7 @@ class EconomyState(AppState):
     inflation: list[Row] = []
     has_loaded: bool = False  # see AppState's docstring: page-scoped, not inherited
 
-    @rx.event
+    @rx.event()
     def load(self):
         self.load_shared()
         self.inflation = q.inflation_series()
@@ -719,7 +719,7 @@ class ClimateState(AppState):
         name = self.city if self.city != q.ALL else self.region
         return _format_translation(self.lang, "selected_scope_title", name=name)
 
-    @rx.event
+    @rx.event()
     def load(self):
         self.load_shared()
         # BOTH marts, not just climate_ready(): the default scope is now
@@ -758,14 +758,14 @@ class ClimateState(AppState):
             self._refresh()
         self.has_loaded = True
 
-    @rx.event
+    @rx.event()
     def set_region(self, value: str):
         self.region = value
         self.city = q.ALL  # city cascades from region: broaden back out
         self.city_options = q.climate_city_options(value)
         self._refresh()
 
-    @rx.event
+    @rx.event()
     def set_city(self, value: str):
         self.city = value
         self._refresh()
@@ -869,7 +869,7 @@ class ClimateCrimeState(AppState):
             self.capitals_total
         )
 
-    @rx.event
+    @rx.event()
     def load(self):
         self.load_shared()
         self.mart_ready = q.crime_climate_ready()

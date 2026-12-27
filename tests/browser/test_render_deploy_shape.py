@@ -80,6 +80,18 @@ def test_a_direct_route_load_serves_its_own_page_not_homes(page, render_deploy_s
     assert "Italy at a glance" not in headings, headings
 
 
+def test_the_browser_session_request_reaches_the_backend(page, render_deploy_shape):
+    """The frontend posts to `/_reflex/session` once its websocket connects.
+
+    If Caddy does not proxy that path, `file_server` answers 405. The page
+    still renders, so no other test notices, but the browser gets no session
+    cookie and keeps retrying on every load.
+    """
+    with page.expect_response("**/_reflex/session", timeout=15_000) as response:
+        page.goto(render_deploy_shape, wait_until="load")
+    assert response.value.status == 200
+
+
 def test_an_unknown_route_falls_back_to_the_branded_not_found_page(page, render_deploy_shape):
     """A genuinely unmatched path must reach the app shell's 404 page (see
     `italy_dashboard/pages/not_found.py`), not home's content and not a

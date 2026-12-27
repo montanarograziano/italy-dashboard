@@ -60,9 +60,12 @@ def _free_port() -> int:
     server is commonly already using, and colliding with it would make this
     fixture flakily attach to (or fight with) someone else's running app
     instead of the one it just started.
+
+    Binds every address, because `reflex run` does so to decide whether its
+    port is taken: a port free on 127.0.0.1 can still be held on another one.
     """
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
-        sock.bind(("127.0.0.1", 0))
+        sock.bind(("", 0))
         return sock.getsockname()[1]
 
 
@@ -533,9 +536,13 @@ def render_deploy_shape(
     """
     _ensure_sample_data()
     isolated_web_dir = tmp_path_factory.mktemp("render_deploy_shape_web")
+    # Baked into the export, as the Dockerfile's API_URL is: without it the
+    # page looks for a backend on localhost:8000 and never goes through Caddy.
+    caddy_port = _free_port()
     reflex_env = {
         **os.environ,
         "PYTHONUNBUFFERED": "1",
+        "REFLEX_API_URL": f"http://127.0.0.1:{caddy_port}",
         "REFLEX_WEB_WORKDIR": str(isolated_web_dir),
     }
     subprocess.run(
@@ -578,7 +585,6 @@ def render_deploy_shape(
             label="`reflex run --backend-only`",
         )
 
-        caddy_port = _free_port()
         caddyfile_text = (
             (REPO_ROOT / "Caddyfile")
             .read_text()

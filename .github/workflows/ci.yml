@@ -36,9 +36,11 @@ permissions:
   contents: read
 
 env:
-  NODE_VERSION: "20"
+  NODE_VERSION: "24"
   JUST_VERSION: "1.58.0"
   JUST_SHA256: "4a5cc2f53e6f0f8c59092a6cc38291eb729d46a7dd95d3ae582008881b84931d"
+  CADDY_VERSION: "2.11.9"
+  CADDY_SHA256: "5b8cb7faf8726a2028ad96a66e54e6e81e8f361bc6175e5d22bbd997cc5177fb"
 
 jobs:
   python:
@@ -119,6 +121,15 @@ jobs:
           mkdir -p "$HOME/.local/bin"
           tar -xzf "$archive" -C "$HOME/.local/bin" just
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      # tests/browser/test_render_deploy_shape.py skips itself without it.
+      - name: Install Caddy (pinned release, checksum verified)
+        run: |
+          set -euo pipefail
+          archive="caddy_${CADDY_VERSION}_linux_amd64.tar.gz"
+          curl --proto '=https' --tlsv1.2 -sSfLO \
+            "https://github.com/caddyserver/caddy/releases/download/v${CADDY_VERSION}/${archive}"
+          echo "${CADDY_SHA256}  ${archive}" | sha256sum -c -
+          tar -xzf "$archive" -C "$HOME/.local/bin" caddy
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: ${{ env.NODE_VERSION }}
