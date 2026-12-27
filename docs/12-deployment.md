@@ -278,16 +278,17 @@ time, and reverse-proxies the few routes that belong to the Reflex backend:
 | Route | Owner |
 | --- | --- |
 | `/_event/*` | Backend: the Socket.IO/websocket endpoint (state sync) |
+| `/_reflex/*` | Backend: browser session cookie (`/_reflex/session`, posted to after the websocket connects) |
 | `/ping` | Backend: liveness probe |
 | `/_upload` | Backend: file uploads (registered only if `rx.upload()` is used; this app doesn't use it, proxied anyway for correctness) |
 | everything else | Static files from the exported frontend |
 
-This route list was read out of the installed `reflex==0.9.8` package
+This route list was read out of the installed `reflex==0.12.1.post1` package
 (`reflex_base/constants/event.py::Endpoint`, `reflex/app.py`
 `_add_default_endpoints`/`_add_optional_endpoints`), not assumed from general
 Reflex docs. A version bump is the thing most likely to change it, so if
 this stops working after an upgrade, check that file first. Reflex also ships
-a `reflex run --single-port` flag, but in 0.9.8 it's validated and then never
+a `reflex run --single-port` flag, but in 0.12.1.post1 it's validated and then never
 wired to anything (`reflex/reflex.py`): it does not do what the name implies,
 which is why this project uses the documented Caddy pattern instead.
 

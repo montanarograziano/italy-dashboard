@@ -2,11 +2,13 @@
 # terminated by Render itself). Caddy serves the exported static frontend and
 # reverse-proxies the handful of routes Reflex's backend actually owns.
 #
-# Route list verified against the installed reflex==0.9.8 backend
+# Route list verified against the installed reflex==0.12.1.post1 backend
 # (reflex_base/constants/event.py `Endpoint`, reflex/app.py `_add_default_endpoints`
 # / `_add_optional_endpoints`):
 #   /_event/*  - the Socket.IO/websocket endpoint (state sync, mounted with a
 #                catch-all path, so it must be proxied as a prefix)
+#   /_reflex/* - browser session endpoint (/_reflex/session): the frontend posts
+#                here after connecting; unproxied, it gets a 405 on every load
 #   /ping      - trivial liveness probe, also used as the Render health check
 #   /_upload   - file upload endpoint (registered only if rx.upload() is used;
 #                this app doesn't use it today, but proxying it is harmless
@@ -17,7 +19,7 @@
 }
 
 :{$PORT} {
-	@backend path /_event/* /ping /_upload
+	@backend path /_event/* /_reflex/* /ping /_upload
 
 	handle @backend {
 		reverse_proxy localhost:8000

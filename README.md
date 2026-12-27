@@ -9,7 +9,7 @@ ISTAT · INPS · MUR/USTAT · Open-Meteo/Copernicus · no API keys, no accounts,
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![uv](https://img.shields.io/badge/uv-package%20manager-DE5FE9?logo=uv&logoColor=white)
-![Reflex](https://img.shields.io/badge/Reflex-0.9.8-5646ED)
+![Reflex](https://img.shields.io/badge/Reflex-0.12.1.post1-5646ED)
 ![DuckDB](https://img.shields.io/badge/DuckDB-local%20snapshots-FFF000?logo=duckdb&logoColor=black)
 ![dbt](https://img.shields.io/badge/dbt-marts-FF694B?logo=dbt&logoColor=white)
 ![Polars](https://img.shields.io/badge/Polars-transforms-CD792C?logo=polars&logoColor=white)

@@ -2,7 +2,7 @@
 
 Tooling: **uv** (packaging + venv), **just** (tasks), **ruff** (lint + format),
 **pyrefly** (types), **pytest** (450+ tests, all offline). Reflex is pinned
-(`reflex==0.9.8`) because it releases breaking changes quickly.
+(`reflex==0.12.1.post1`) because it releases breaking changes quickly.
 
 ## Command reference
 

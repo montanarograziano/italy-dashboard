@@ -533,9 +533,13 @@ def render_deploy_shape(
     """
     _ensure_sample_data()
     isolated_web_dir = tmp_path_factory.mktemp("render_deploy_shape_web")
+    # Baked into the export, as the Dockerfile's API_URL is: without it the
+    # page looks for a backend on localhost:8000 and never goes through Caddy.
+    caddy_port = _free_port()
     reflex_env = {
         **os.environ,
         "PYTHONUNBUFFERED": "1",
+        "REFLEX_API_URL": f"http://127.0.0.1:{caddy_port}",
         "REFLEX_WEB_WORKDIR": str(isolated_web_dir),
     }
     subprocess.run(
@@ -578,7 +582,6 @@ def render_deploy_shape(
             label="`reflex run --backend-only`",
         )
 
-        caddy_port = _free_port()
         caddyfile_text = (
             (REPO_ROOT / "Caddyfile")
             .read_text()
