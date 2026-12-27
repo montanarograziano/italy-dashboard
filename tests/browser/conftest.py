@@ -60,9 +60,12 @@ def _free_port() -> int:
     server is commonly already using, and colliding with it would make this
     fixture flakily attach to (or fight with) someone else's running app
     instead of the one it just started.
+
+    Binds every address, because `reflex run` does so to decide whether its
+    port is taken: a port free on 127.0.0.1 can still be held on another one.
     """
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
-        sock.bind(("127.0.0.1", 0))
+        sock.bind(("", 0))
         return sock.getsockname()[1]
 
 
