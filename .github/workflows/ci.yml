@@ -41,6 +41,9 @@ env:
   JUST_SHA256: "4a5cc2f53e6f0f8c59092a6cc38291eb729d46a7dd95d3ae582008881b84931d"
   CADDY_VERSION: "2.11.9"
   CADDY_SHA256: "5b8cb7faf8726a2028ad96a66e54e6e81e8f361bc6175e5d22bbd997cc5177fb"
+  # Not older than reflex_base's `Bun.MIN_VERSION`, or Reflex ignores it and downloads its own.
+  BUN_VERSION: "1.4.4"
+  BUN_SHA256: "bf8ccbfb2b0b80159e0f9a6d15c55317add8077534dbc6130a3edb52fccb395c"
 
 jobs:
   python:
@@ -130,6 +133,15 @@ jobs:
             "https://github.com/caddyserver/caddy/releases/download/v${CADDY_VERSION}/${archive}"
           echo "${CADDY_SHA256}  ${archive}" | sha256sum -c -
           tar -xzf "$archive" -C "$HOME/.local/bin" caddy
+      # Reflex uses a bun it finds on PATH. Without one it downloads bun while the
+      # tests start, and a GitHub 503 at that point fails the whole job.
+      - name: Install Bun (pinned release, checksum verified)
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -sSfLO --retry 5 --retry-all-errors \
+            "https://github.com/oven-sh/bun/releases/download/bun-v${BUN_VERSION}/bun-linux-x64.zip"
+          echo "${BUN_SHA256}  bun-linux-x64.zip" | sha256sum -c -
+          unzip -jo bun-linux-x64.zip bun-linux-x64/bun -d "$HOME/.local/bin"
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: ${{ env.NODE_VERSION }}
